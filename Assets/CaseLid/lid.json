@@ -1,0 +1,166 @@
+{
+  "source": "Scripts/render-case-art.py (the model is built by the script)",
+  "view": "front, landscape, lid easing (cosine in-out) from open (00) to closed (11); status light fades in over the last two frames",
+  "camera": {
+    "type": "orthographic",
+    "location": [
+      0.0,
+      -11.737772,
+      2.01494
+    ],
+    "target": [
+      0.0,
+      0.0,
+      -0.48
+    ],
+    "up": [
+      0.0,
+      0.207912,
+      0.978148
+    ],
+    "elevationDegrees": 12.0,
+    "orthoScale": 4.4,
+    "note": "Shared by every output; the case is 3.10 units wide."
+  },
+  "statusLightColor": "#FFBC00",
+  "size": [
+    600,
+    600
+  ],
+  "samples": 128,
+  "frames": [
+    {
+      "file": "lid-00.png",
+      "lidAngleDegrees": 112.0,
+      "statusLightLevel": 0.0,
+      "silhouette": {
+        "x": 0.5,
+        "y": 0.565,
+        "radius": 0.43292448661528854
+      },
+      "lidEarbudOverlaps": 0
+    },
+    {
+      "file": "lid-01.png",
+      "lidAngleDegrees": 109.732,
+      "statusLightLevel": 0.0,
+      "silhouette": {
+        "x": 0.5,
+        "y": 0.5658333333333333,
+        "radius": 0.43331490345423795
+      },
+      "lidEarbudOverlaps": 0
+    },
+    {
+      "file": "lid-02.png",
+      "lidAngleDegrees": 103.11,
+      "statusLightLevel": 0.0,
+      "silhouette": {
+        "x": 0.5,
+        "y": 0.5666666666666667,
+        "radius": 0.43405228819681263
+      },
+      "lidEarbudOverlaps": 0
+    },
+    {
+      "file": "lid-03.png",
+      "lidAngleDegrees": 92.672,
+      "statusLightLevel": 0.0,
+      "silhouette": {
+        "x": 0.5,
+        "y": 0.5683333333333334,
+        "radius": 0.43080190085209435
+      },
+      "lidEarbudOverlaps": 0
+    },
+    {
+      "file": "lid-04.png",
+      "lidAngleDegrees": 79.263,
+      "statusLightLevel": 0.0,
+      "silhouette": {
+        "x": 0.5,
+        "y": 0.5675,
+        "radius": 0.4227497618108272
+      },
+      "lidEarbudOverlaps": 0
+    },
+    {
+      "file": "lid-05.png",
+      "lidAngleDegrees": 63.97,
+      "statusLightLevel": 0.0,
+      "silhouette": {
+        "x": 0.5,
+        "y": 0.5616666666666666,
+        "radius": 0.41034707531822645
+      },
+      "lidEarbudOverlaps": 0
+    },
+    {
+      "file": "lid-06.png",
+      "lidAngleDegrees": 48.03,
+      "statusLightLevel": 0.0,
+      "silhouette": {
+        "x": 0.5,
+        "y": 0.55,
+        "radius": 0.3968714457408651
+      },
+      "lidEarbudOverlaps": 0
+    },
+    {
+      "file": "lid-07.png",
+      "lidAngleDegrees": 32.737,
+      "statusLightLevel": 0.0,
+      "silhouette": {
+        "x": 0.5,
+        "y": 0.5341666666666667,
+        "radius": 0.38484574832002494
+      },
+      "lidEarbudOverlaps": 0
+    },
+    {
+      "file": "lid-08.png",
+      "lidAngleDegrees": 19.328,
+      "statusLightLevel": 0.0,
+      "silhouette": {
+        "x": 0.5,
+        "y": 0.5183333333333333,
+        "radius": 0.37491665740534924
+      },
+      "lidEarbudOverlaps": 0
+    },
+    {
+      "file": "lid-09.png",
+      "lidAngleDegrees": 8.89,
+      "statusLightLevel": 0.0,
+      "silhouette": {
+        "x": 0.5,
+        "y": 0.5066666666666667,
+        "radius": 0.36942334943951644
+      },
+      "lidEarbudOverlaps": 0
+    },
+    {
+      "file": "lid-10.png",
+      "lidAngleDegrees": 2.268,
+      "statusLightLevel": 0.5,
+      "silhouette": {
+        "x": 0.5,
+        "y": 0.5016666666666667,
+        "radius": 0.3673194945971573
+      },
+      "lidEarbudOverlaps": 0
+    },
+    {
+      "file": "lid-11.png",
+      "lidAngleDegrees": 0.0,
+      "statusLightLevel": 1.0,
+      "silhouette": {
+        "x": 0.5,
+        "y": 0.5,
+        "radius": 0.36663068005222305
+      },
+      "lidEarbudOverlaps": 0
+    }
+  ],
+  "renderer": "5.3.1"
+}

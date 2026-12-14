@@ -1,0 +1,13 @@
+# macOS
+.DS_Store
+
+# Build output (recreated by ./build.sh)
+Sýna.app/
+
+# Generated renders
+work/
+__pycache__/
+*.pyc
+
+# Claude Code local state
+.claude/
