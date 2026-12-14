@@ -51,7 +51,7 @@ W, H, D = 3.10, 2.30, 1.18     # width (x), height (z), depth (y)
 CENTER = Vector((0, 0, -0.48))  # centre of the closed case, and the camera target
 TARGET = CENTER
 TOP = CENTER.z + H / 2
-SEAM = TOP - 0.60              # where the lid meets the body
+SEAM = TOP - 0.64              # where the lid meets the body
 GAP = 0.010                    # the hairline between lid and body
 WALL = 0.075                   # shell thickness
 CAVITY = 1.05                  # how deep the earbud well goes below the seam
@@ -67,7 +67,7 @@ def linear(hex_color):
 
 SHELL = linear('#F5F2EC')      # warm white, a touch of cream
 INSIDE = linear('#D3CABD')     # sand, so the well reads as depth
-TIP = linear('#8F877B')        # soft silicone ear tips
+TIP = linear('#F1EEE8')        # matte white silicone ear tips
 LASER = '#FFBC00'              # Heyra yellow: the status light
 
 # ------------------------------------------------------------- building ----
@@ -92,7 +92,7 @@ def material(name, color, roughness, coat=0.0, coat_roughness=0.05, sss=0.0):
 
 shell_mat = material('Shell', SHELL, 0.32, coat=0.75, coat_roughness=0.06, sss=0.15)
 inside_mat = material('Inside', INSIDE, 0.55, sss=0.1)
-tip_mat = material('Ear tip', TIP, 0.7)
+tip_mat = material('Ear tip', TIP, 0.55, sss=0.35)
 bud_mat = material('Earbud', SHELL, 0.28, coat=0.8, coat_roughness=0.05, sss=0.15)
 
 
@@ -225,75 +225,89 @@ finish(lid, [shell_mat, inside_mat])
 floor_z = SEAM - CAVITY
 
 
-# Earbuds: a soft pebble head with a stem, made as metaballs so each join is
-# smooth, plus a silicone tip on top. Mirrored left and right.
-BUD_X, BUD_Y, BUD_Z = 0.72, -0.03, SEAM + 0.13   # centre of the right head
-ball = bpy.data.metaballs.new('Earbuds')
-ball.resolution = 0.018
-ball.render_resolution = 0.012
-ball.threshold = 0.6
-tips = []
-for side in (-1, 1):
-    head = ball.elements.new(type='ELLIPSOID')
-    head.co = (BUD_X * side, BUD_Y, BUD_Z)
-    head.radius = 0.40
-    head.size_x, head.size_y, head.size_z = 1.70, 1.40, 1.16
-    head.rotation = Matrix.Rotation(math.radians(-7 * side), 4, 'Y').to_quaternion()
-    head.stiffness = 2.2
-    stem = ball.elements.new(type='CAPSULE')
-    stem.co = (BUD_X * side + 0.05 * side, BUD_Y + 0.02, BUD_Z - 0.50)
-    stem.radius = 0.22
-    stem.size_x = 0.30
-    stem.rotation = Matrix.Rotation(math.radians(90), 4, 'Y').to_quaternion()
-    stem.stiffness = 2.0
+# Earbuds, laid out the way they sit in an open case seen from the front: a
+# glossy round head at each side with a dark vent on its upper front, the
+# silicone ear tip on the inner side so the two tips nearly meet in the middle,
+# and a thin stem going down into the well. Heads and tips are metaballs, so
+# every join is smooth; they are separate objects so each keeps its finish.
+HEAD_X, HEAD_Z = 0.92, SEAM + 0.13     # centre of the right head
+TIP_X, TIP_Z = 0.30, SEAM + 0.12       # centre of the right ear tip
+MB_UNIT = 0.237                        # half extent of a size-1, radius-0.4 element
 
-    tip_mesh = bpy.data.meshes.new(f'Tip {side}')
-    bm = bmesh.new()
-    bmesh.ops.create_uvsphere(bm, u_segments=48, v_segments=24, radius=0.175)
-    bmesh.ops.scale(bm, vec=(1, 1, 0.62), verts=bm.verts)
-    bm.to_mesh(tip_mesh)
-    bm.free()
-    for f in tip_mesh.polygons:
-        f.use_smooth = True
-    tip = bpy.data.objects.new(f'Tip {side}', tip_mesh)
-    scene.collection.objects.link(tip)
-    tip.data.materials.append(tip_mat)
-    # Sits on the head, leaning back and toward the middle of the case.
-    tip.location = (BUD_X * side - 0.10 * side, BUD_Y + 0.02, BUD_Z + 0.24)
-    tip.rotation_euler = (math.radians(-14), math.radians(14 * side), 0)
-    tips.append(tip)
-balls = bpy.data.objects.new('Earbuds', ball)
-scene.collection.objects.link(balls)
-activate(balls)
-bpy.ops.object.convert(target='MESH')
-earbuds = next(o for o in bpy.data.objects if o.type == 'MESH' and o.name.startswith('Earbuds'))
-earbuds.data.materials.clear()
-earbuds.data.materials.append(bud_mat)
-activate(earbuds)
-bpy.ops.object.shade_smooth()
 
-# A dark grille on the outer front of each head, set flush on the surface:
-# found by casting a ray from the head's centre.
-grille_mat = material('Grille', linear('#1F1D1B'), 0.85)
-surface = BVHTree.FromObject(earbuds, bpy.context.evaluated_depsgraph_get())
+def metaballs(name, elements, mat):
+    data = bpy.data.metaballs.new(name)
+    data.resolution = 0.016
+    data.render_resolution = 0.010
+    data.threshold = 0.6
+    for kind, co, half, rotation in elements:
+        e = data.elements.new(type=kind)
+        e.co = co
+        e.radius = 0.4
+        e.stiffness = 2.2
+        if kind == 'CAPSULE':
+            e.radius, e.size_x = half
+        elif kind == 'CUBE':
+            # A soft block: the box plus about 0.18 of rounding on each side.
+            e.radius = 0.3
+            e.size_x, e.size_y, e.size_z = (max(0.01, h - 0.179) for h in half)
+        else:
+            e.size_x, e.size_y, e.size_z = (h / MB_UNIT for h in half)
+        e.rotation = rotation
+    obj = bpy.data.objects.new(name, data)
+    scene.collection.objects.link(obj)
+    activate(obj)
+    bpy.ops.object.convert(target='MESH')
+    mesh = next(o for o in bpy.data.objects if o.type == 'MESH' and o.name.startswith(name))
+    mesh.data.materials.clear()
+    mesh.data.materials.append(mat)
+    activate(mesh)
+    bpy.ops.object.shade_smooth()
+    return mesh
+
+
+upright = Matrix.Rotation(math.radians(90), 4, 'Y').to_quaternion()
+level = Matrix.Identity(4).to_quaternion()
+head_parts, tip_parts = [], []
 for side in (-1, 1):
-    centre = Vector((BUD_X * side, BUD_Y, BUD_Z))
-    hit, normal, _, _ = surface.ray_cast(centre, Vector((0.55 * side, -0.70, 0.45)).normalized())
-    mesh = bpy.data.meshes.new(f'Grille {side}')
+    head_parts += [
+        ('ELLIPSOID', (HEAD_X * side, -0.02, HEAD_Z), (0.36, 0.31, 0.33),
+         Matrix.Rotation(math.radians(8 * side), 4, 'Y').to_quaternion()),
+        # The neck the tip sits on, pulling the head toward the middle.
+        ('ELLIPSOID', ((HEAD_X - 0.30) * side, -0.03, HEAD_Z - 0.03), (0.20, 0.22, 0.22), level),
+        ('CAPSULE', ((HEAD_X + 0.04) * side, 0.0, HEAD_Z - 0.55), (0.16, 0.28), upright),
+    ]
+    tip_parts += [
+        ('CUBE', (TIP_X * side, -0.04, TIP_Z), (0.20, 0.21, 0.23), level),
+    ]
+heads = metaballs('Earbud heads', head_parts, bud_mat)
+tips_mesh = metaballs('Ear tips', tip_parts, tip_mat)
+
+# A dark vent on the upper front of each head, toward the middle, set flush on
+# the surface: found by casting a ray from the head's centre.
+grille_mat = material('Vent', linear('#0B0B0A'), 0.9)
+grille_mat.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value = 0.1
+surface = BVHTree.FromObject(heads, bpy.context.evaluated_depsgraph_get())
+vents = []
+for side in (-1, 1):
+    centre = Vector((HEAD_X * side, -0.02, HEAD_Z))
+    hit, normal, _, _ = surface.ray_cast(centre, Vector((-0.38 * side, -0.62, 0.72)).normalized())
+    mesh = bpy.data.meshes.new(f'Vent {side}')
     bm = bmesh.new()
-    bmesh.ops.create_uvsphere(bm, u_segments=32, v_segments=16, radius=1)
-    bmesh.ops.scale(bm, vec=(0.075, 0.045, 0.012), verts=bm.verts)
+    bmesh.ops.create_uvsphere(bm, u_segments=40, v_segments=20, radius=1)
+    bmesh.ops.scale(bm, vec=(0.095, 0.048, 0.010), verts=bm.verts)
     bm.to_mesh(mesh)
     bm.free()
     for f in mesh.polygons:
         f.use_smooth = True
-    grille = bpy.data.objects.new(f'Grille {side}', mesh)
-    scene.collection.objects.link(grille)
-    grille.data.materials.append(grille_mat)
-    grille.location = hit + normal * 0.002
-    grille.rotation_euler = normal.to_track_quat('Z', 'Y').to_euler()
-    tips.append(grille)
-buds = [earbuds] + tips
+    vent = bpy.data.objects.new(f'Vent {side}', mesh)
+    scene.collection.objects.link(vent)
+    vent.data.materials.append(grille_mat)
+    vent.location = hit + normal * 0.003
+    vent.rotation_euler = (normal.to_track_quat('Z', 'Y').to_matrix().to_4x4()
+                           @ Matrix.Rotation(math.radians(28 * side), 4, 'Z')).to_euler()
+    vents.append(vent)
+buds = [heads, tips_mesh] + vents
 
 # Status light: where it sits on the front, under the seam (see paint_led).
 light_mesh = bpy.data.meshes.new('Status light')

@@ -35,8 +35,8 @@
       "statusLightLevel": 0.0,
       "silhouette": {
         "x": 0.5,
-        "y": 0.565,
-        "radius": 0.43292448661528854
+        "y": 0.56,
+        "radius": 0.4321859810570239
       },
       "lidEarbudOverlaps": 0
     },
@@ -46,8 +46,8 @@
       "statusLightLevel": 0.0,
       "silhouette": {
         "x": 0.5,
-        "y": 0.5658333333333333,
-        "radius": 0.43331490345423795
+        "y": 0.5608333333333333,
+        "radius": 0.43259953896312825
       },
       "lidEarbudOverlaps": 0
     },
@@ -57,8 +57,8 @@
       "statusLightLevel": 0.0,
       "silhouette": {
         "x": 0.5,
-        "y": 0.5666666666666667,
-        "radius": 0.43405228819681263
+        "y": 0.5625,
+        "radius": 0.4327375712317519
       },
       "lidEarbudOverlaps": 0
     },
@@ -68,8 +68,8 @@
       "statusLightLevel": 0.0,
       "silhouette": {
         "x": 0.5,
-        "y": 0.5683333333333334,
-        "radius": 0.43080190085209435
+        "y": 0.565,
+        "radius": 0.4296914267497342
       },
       "lidEarbudOverlaps": 0
     },
@@ -79,8 +79,8 @@
       "statusLightLevel": 0.0,
       "silhouette": {
         "x": 0.5,
-        "y": 0.5675,
-        "radius": 0.4227497618108272
+        "y": 0.565,
+        "radius": 0.42113767872804314
       },
       "lidEarbudOverlaps": 0
     },
@@ -90,8 +90,8 @@
       "statusLightLevel": 0.0,
       "silhouette": {
         "x": 0.5,
-        "y": 0.5616666666666666,
-        "radius": 0.41034707531822645
+        "y": 0.56,
+        "radius": 0.4093100563414271
       },
       "lidEarbudOverlaps": 0
     },
@@ -101,8 +101,8 @@
       "statusLightLevel": 0.0,
       "silhouette": {
         "x": 0.5,
-        "y": 0.55,
-        "radius": 0.3968714457408651
+        "y": 0.5491666666666667,
+        "radius": 0.39650994803269296
       },
       "lidEarbudOverlaps": 0
     },
@@ -113,7 +113,7 @@
       "silhouette": {
         "x": 0.5,
         "y": 0.5341666666666667,
-        "radius": 0.38484574832002494
+        "radius": 0.3844955208523964
       },
       "lidEarbudOverlaps": 0
     },
